@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener - Professional Link Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-link"></i>
+                <h1>LinkShort</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#analytics" class="nav-link">Analytics</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Shorten Your URLs with Style</h2>
+                <p>Transform long, complex URLs into short, manageable links with our professional URL shortening service.</p>
+                
+                <div class="url-form">
+                    <div class="input-group">
+                        <input type="url" id="originalUrl" placeholder="Enter your long URL here..." required>
+                        <button id="shortenBtn" class="btn-primary">
+                            <i class="fas fa-magic"></i>
+                            Shorten URL
+                        </button>
+                    </div>
+                </div>
+
+                <div id="result" class="result-section" style="display: none;">
+                    <div class="result-card">
+                        <h3>Your Shortened URL</h3>
+                        <div class="url-result">
+                            <input type="text" id="shortUrl" readonly>
+                            <button id="copyBtn" class="btn-copy">
+                                <i class="fas fa-copy"></i>
+                                Copy
+                            </button>
+                        </div>
+                        <div class="result-actions">
+                            <button id="analyticsBtn" class="btn-secondary">
+                                <i class="fas fa-chart-bar"></i>
+                                View Analytics
+                            </button>
+                            <button id="testBtn" class="btn-secondary">
+                                <i class="fas fa-external-link-alt"></i>
+                                Test Link
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="analytics-section" style="display: none;">
+            <div class="analytics-content">
+                <h2>URL Analytics</h2>
+                <div class="analytics-form">
+                    <div class="input-group">
+                        <input type="text" id="analyticsId" placeholder="Enter short URL ID for analytics...">
+                        <button id="getAnalyticsBtn" class="btn-primary">
+                            <i class="fas fa-search"></i>
+                            Get Analytics
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="analyticsResult" class="analytics-result" style="display: none;">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-mouse-pointer"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalClicks">0</h3>
+                                <p>Total Clicks</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="createdDate">-</h3>
+                                <p>Created Date</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="click-history">
+                        <h3>Click History</h3>
+                        <div id="clickList" class="click-list">
+                            <!-- Click history will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section" style="display: none;">
+            <div class="about-content">
+                <h2>About LinkShort</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Lightning Fast</h3>
+                        <p>Generate shortened URLs in milliseconds with our optimized backend.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Secure & Reliable</h3>
+                        <p>Your URLs are stored securely with enterprise-grade database protection.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Detailed Analytics</h3>
+                        <p>Track clicks, analyze traffic patterns, and monitor your link performance.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile Friendly</h3>
+                        <p>Responsive design that works perfectly on all devices and screen sizes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 LinkShort. Built with ❤️ for efficient link management.</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
